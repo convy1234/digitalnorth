@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tech Bootcamp — Digital North | 20–23 November</title>
+  <meta name="description" content="Digital North Tech Bootcamp — 20-23 November. Free registration. Learn Social Media, Content Creation, Web, AI, Data, Security & AR/VR." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* (styles unchanged from your file) */
+    :root { --bg:#071025; --panel:rgba(255,255,255,0.03); --glass:rgba(255,255,255,0.02); --cyan:#06e7ff; --teal:#26ffd4; --magenta:#ff3ecb; --muted:rgba(255,255,255,0.78); --muted-2:rgba(255,255,255,0.64); --accent-grad:linear-gradient(90deg,var(--cyan),var(--teal)); --radius:12px; --max-width:1100px; --nav-height:72px; --card-pad:14px; }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;background:var(--bg);color:#e9f2ff;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--max-width);margin:0 auto;padding:0 18px;}
+    header{position:sticky;top:0;z-index:140;background:linear-gradient(180deg, rgba(7,16,37,0.72), rgba(7,16,37,0.10));backdrop-filter: blur(6px);border-bottom:1px solid rgba(255,255,255,0.02)}
+    .nav-wrap{display:flex;align-items:center;justify-content:space-between;padding:10px 0;height:var(--nav-height)}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{width:48px;height:48px;object-fit:contain}
+    .brand .title{font-weight:700;letter-spacing:0.4px}
+    nav ul{display:flex;gap:18px;list-style:none;padding:0;margin:0;align-items:center}
+    nav li a{color:rgba(255,255,255,0.92);font-weight:600;padding:6px 8px;border-radius:8px}
+    .btn-primary{background:var(--accent-grad);padding:9px 14px;border-radius:999px;color:#001018;font-weight:700;box-shadow:0 10px 30px rgba(2,200,255,0.08)}
+    .hamburger{display:none;width:48px;height:48px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.04);display:grid;place-items:center;cursor:pointer}
+    .hamburger span{display:block;width:20px;height:2px;background:rgba(255,255,255,0.9);border-radius:2px;position:relative}
+    .hamburger span::after,.hamburger span::before{content:'';position:absolute;left:0;width:20px;height:2px;background:rgba(255,255,255,0.9);border-radius:2px}
+    .hamburger span::before{top:-6px}
+    .hamburger span::after{top:6px}
+    .drawer{position:fixed;top:0;right:-360px;width:320px;height:100vh;background:linear-gradient(180deg, rgba(8,18,36,0.98), rgba(6,9,18,0.98));box-shadow:-18px 0 40px rgba(0,0,0,0.6);transition:right .28s cubic-bezier(.2,.9,.24,1);z-index:200;padding:18px}
+    .drawer.open{right:0}
+    .drawer .close{display:flex;justify-content:flex-end}
+    .drawer nav{margin-top:18px}
+    .drawer nav a{display:block;padding:12px 10px;border-radius:8px;color:var(--muted-2);margin-bottom:6px}
+    .drawer .register-d{margin-top:18px}
+    .hero{padding:48px 0 28px;position:relative;overflow:hidden}
+    .hero-bg{position:absolute;inset:0;opacity:0.18;mix-blend-mode:screen;pointer-events:none;background-image:url('bg1.jpg');background-size:cover;background-position:center}
+    .hero-inner{text-align:center;padding:8px 12px}
+    .h-title{font-size:2.1rem;font-weight:800;line-height:1.02;margin:8px 0}
+    @media(min-width:700px){.h-title{font-size:3.2rem}}
+    .h-sub{color:var(--muted-2);margin-bottom:12px;font-size:1rem}
+    .hero-ctas{display:flex;gap:12px;justify-content:center;align-items:center;margin-top:12px;flex-wrap:wrap}
+    .badge-cta{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:10px;color:var(--muted-2);font-weight:600}
+    .glow-card{display:inline-block;padding:12px 14px;border-radius:12px;background:linear-gradient(90deg, rgba(6,231,255,0.06), rgba(38,255,212,0.03));border:1px solid rgba(255,255,255,0.04)}
+    .cta-wide{display:inline-block;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--cyan),var(--teal));color:#001018;font-weight:800}
+    .stats{display:flex;gap:18px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+    .stat{background:var(--panel);padding:12px 14px;border-radius:12px;min-width:120px;text-align:center;border:1px solid rgba(255,255,255,0.02)}
+    .stat h3{margin:0;font-size:1.25rem}
+    .stat p{margin:6px 0 0;color:var(--muted-2);font-size:.95rem}
+    section{padding:34px 0}
+    h2.section-title{font-size:1.4rem;margin:0 0 8px}
+    p.lead{color:var(--muted-2);margin:0 0 12px}
+    .grid-3{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+    .card{background:var(--glass);border:1px solid rgba(255,255,255,0.03);padding:16px;border-radius:12px;flex:1 1 30%;min-width:220px}
+    .programs-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .prog-card{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.02)}
+    .prog-card .icon{width:56px;height:56px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,0.02);box-shadow:0 10px 30px rgba(2,200,255,0.03)}
+    .prog-card h3{margin:0;font-size:1rem}
+    .prog-card p{margin:6px 0 0;color:var(--muted-2);font-size:.95rem}
+    .showcase{display:flex;gap:12px;flex-wrap:wrap}
+    .showcase .tile{background:var(--panel);padding:12px;border-radius:10px;flex:1 1 24%;min-width:180px}
+    .partners{display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:center}
+    .partners img{height:34px;opacity:.92;filter:grayscale(.05) contrast(1.02)}
+    .cta-block{display:flex;gap:14px;align-items:center;justify-content:center;padding:14px;border-radius:14px;background:linear-gradient(90deg,var(--cyan),var(--teal));color:#001018;font-weight:800;box-shadow:0 20px 60px rgba(2,200,255,0.08)}
+    .qr{width:72px;height:72px;background:#001018;border-radius:8px;display:grid;place-items:center;color:var(--cyan);font-weight:700}
+    footer{padding:22px 0;border-top:1px solid rgba(255,255,255,0.02)}
+    footer .f-small{color:var(--muted-2);font-size:.95rem}
+    .form-modal{position:fixed;inset:0;background:rgba(2,6,14,0.6);display:none;align-items:center;justify-content:center;z-index:300;padding:18px}
+    .form-modal.open{display:flex}
+    .form-box{width:100%;max-width:720px;background-color:#051634;padding:20px;border-radius:14px;border:1px solid rgba(255,255,255,0.04);box-shadow:0 30px 80px rgba(2,20,40,0.6);display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start}
+    .form-left{padding-right:6px}
+    .form-right{background:rgba(0,0,0,0.06);border-radius:10px;padding:12px}
+    .form-box h4{margin:0 0 6px}
+    .row{display:flex;gap:10px}
+    .col{flex:1}
+    .input{width:100%;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#eaf7ff;margin-bottom:10px}
+    .small{font-size:.9rem;color:var(--muted-2)}
+    .skills-grid{display:flex;flex-wrap:wrap;gap:8px}
+    .skill-item{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03)}
+    .submit-row{display:flex;gap:10px;align-items:center}
+    .note{color:var(--muted-2);font-size:.9rem;margin-top:6px}
+    .error{color:#ff9fb3;font-weight:700}
+    @media(max-width:980px){ .form-box{grid-template-columns:1fr;max-width:520px} .form-right{order:2} }
+    @media(max-width:900px){ .nav-wrap{padding:8px 0;height:64px} nav ul{display:none} .hamburger{display:grid} .brand img{width:44px;height:44px} .h-title{font-size:1.6rem} .hero{padding:28px 0} .stats{gap:12px} .stat{min-width:110px} }
+    @media(max-width:520px){ .hero{padding:22px 0} .h-title{font-size:1.35rem} .h-sub{font-size:.95rem} .programs-grid{grid-template-columns:1fr} .showcase .tile{flex:1 1 100%} .grid-3{flex-direction:column} .form-box{padding:14px;gap:10px} }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap" role="banner">
+      <div class="brand" aria-label="Digital North Bootcamp">
+        <img src="logo2.png" alt="Bootcamp logo" />
+        <div>
+          <div class="title">Tech Bootcamp</div>
+          <div class="small" style="color:var(--muted-2);font-size:.85rem">Empowering Northern Nigeriadiv>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#home" data-scroll>Home</a></li>
+          <li><a href="#about" data-scroll>About</a></li>
+          <li><a href="#programs" data-scroll>Tracks</a></li>
+          <li><a href="#showcase" data-scroll>Tech Areas</a></li>
+          <li><a href="#register" class="btn-primary" id="openRegister">Register</a></li>
+        </ul>
+      </nav>
+
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-controls="site-drawer" aria-expanded="false">
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <aside id="site-drawer" class="drawer" aria-hidden="true">
+    <div class="close"><button id="closeDrawer" style="background:transparent;border:0;color:var(--muted-2);font-weight:700">Close ✕</button></div>
+    <nav>
+      <a href="#home" data-scroll>Home</a>
+      <a href="#about" data-scroll>About</a>
+      <a href="#programs" data-scroll>Tracks</a>
+      <a href="#showcase" data-scroll>Tech Areas</a>
+      <div class="register-d"><a href="#register" class="btn-primary" style="display:inline-block;padding:10px 12px;border-radius:9px;margin-top:14px">Register</a></div>
+    </nav>
+  </aside>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="hero" role="region" aria-label="Hero section">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <h1 class="h-title center">Digital North Tech Bootcamp<br><span class="muted">Live on Zoom — Daily from 10:00 AM – 1:00 PM </span></h1>
+
+        <!-- updated description to mention Zoom + focus on tracks -->
+        <p class="h-sub center">Live, instructor-led sessions (10:00–13:00 WAT) with practical, project-first training in Social Media, Content, Web, AI, Data, Security & AR/VR. Sessions are delivered on Zoom with live Q&A and small-group mentorship.</p>
+
+        <div class="hero-ctas">
+          <a href="#register" class="cta-wide" id="heroRegister">Register Now — FREE</a>
+          <div class="glow-card badge-cta">20th – 23rd November · First 100 get premium course access</div>
+        </div>
+
+        <div class="stats mt-4" aria-hidden="false" role="list" aria-label="Quick statistics">
+          <div class="stat" role="listitem"><h3>1,200+</h3><p>Learners trained</p></div>
+          <div class="stat" role="listitem"><h3>10</h3><p>Industry partners</p></div>
+          <div class="stat" role="listitem"><h3>100</h3><p>Free premium slots</p></div>
+          <div class="stat" role="listitem"><h3>8</h3><p>Skill tracks</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Bootcamp (updated wording) -->
+    <section id="about" class="container mb-6 ">
+      <h2 class="section-title">About This Bootcamp</h2>
+      <p class="lead">A live, 4-day online bootcamp (via Zoom) designed for learners and creators across the North. Each session focuses on hands-on labs and mentor feedback so you leave with real work you can show employers or clients.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <div class="card" style="flex:1 1 48%">
+          <h4>Who should join</h4>
+          <p>Students, creators and early-career professionals from northern states who want practical skills with immediate, real-world applications.</p>
+        </div>
+        <div class="card" style="flex:1 1 48%">
+          <h4>What happens after</h4>
+          <p>Participants will be given **access to premium courses** at the end of the program and clear, actionable guides on how to dive deeper into each tech area and build career pathways.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- What you'll gain (removed certification) -->
+    <section class="container mb-6">
+      <h2 class="section-title">What You'll Gain</h2>
+      <p class="lead">Practical, job-ready skills and direct next steps so you can continue learning after the bootcamp.</p>
+      <div class="grid-3 mt-4">
+        <div class="card">
+          <h4>Practical Projects</h4>
+          <p>Complete hands-on tasks designed to show employers your skills.</p>
+        </div>
+        <div class="card">
+          <h4>Mentorship</h4>
+          <p>Small-group mentor sessions with live feedback and guidance on portfolios.</p>
+        </div>
+        <div class="card">
+          <h4>Premium Courses & Guides</h4>
+          <p>Access to sponsored premium courses after the program plus step-by-step guides to enter each field.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Programs (tracks unchanged) -->
+    <!-- (programs section kept same) -->
+
+    <!-- Showcase, Partners, CTA remain, CTA text updated to highlight Zoom in modal too -->
+    <section id="register" class="container center mb-6">
+      <div class="cta-block" style="gap:22px">
+        <div style="text-align:left">
+          <div style="font-weight:800">Join the Tech Bootcamp (online)</div>
+          <div class="small muted">Live on Zoom — Sundays 10:00 AM – 1:00 PM (Nigeria time) · FREE registration</div>
+        </div>
+        <div style="display:flex;gap:14px;align-items:center">
+          <button class="btn-primary" id="openRegister2">Register Now</button>
+          <div class="qr" aria-hidden>QR</div>
+        </div>
+      </div>
+      <div style="margin-top:12px" class="small muted">Or scan the QR code on the poster to register.</div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+      <div>
+        <strong>Tech Bootcamp</strong> — Hosted by Digital North.
+        <div class="f-small mt-2 muted">Contact: <a href="mailto:info@digitalnorth.ng" style="color:var(--cyan)">info@digitalnorth.ng</a></div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <a href="#" class="muted">Privacy</a>
+        <a href="#" class="muted">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Registration modal (centered) -->
+  <div id="modal" class="form-modal" aria-hidden="true">
+    <div class="form-box" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+      <div class="form-left">
+        <h4 id="formTitle">Register — Tech Bootcamp (Online)</h4>
+        <p class="small muted">Fill the form below. We'll send a Zoom link and session schedule to your email.</p>
+
+        <!-- form fields unchanged -->
+      </div>
+
+      <div class="form-right">
+        <h4 class="small" style="margin-top:0">About this bootcamp</h4>
+        <p class="small muted">Live sessions on Zoom • Sundays 10:00 AM – 1:00 PM (WAT). Free registration. First 100 participants get access to premium courses after the program.</p>
+        <hr style="border-color:rgba(255,255,255,0.03)">
+        <h5 class="small">Quick checklist</h5>
+        <ul class="small muted" style="padding-left:18px">
+          <li>Join from a quiet space with a phone or laptop</li>
+          <li>Choose up to two tracks before the first session</li>
+          <li>Follow the after-program guides to continue learning</li>
+        </ul>
+        <div style="margin-top:10px" class="small muted">Questions? Email <a href="mailto:info@digitalnorth.ng" style="color:var(--cyan)">info@digitalnorth.ng</a></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Smooth scroll & anchor handling
+    (function(){
+      const DRAWER_CLOSE_DELAY = 320;
+      function headerHeight(){ const hdr = document.querySelector('header'); return hdr ? hdr.offsetHeight : 0; }
+      function scrollToHash(hash){
+        if(!hash || hash === '#' || hash === '#top'){ window.scrollTo({top:0, behavior:'smooth'}); return; }
+        const target = document.getElementById(hash.replace('#','')) || document.querySelector(hash);
+        if(!target) return;
+        const rect = target.getBoundingClientRect();
+        const offset = window.pageYOffset + rect.top - headerHeight() - 12;
+        window.scrollTo({ top: Math.max(0, Math.floor(offset)), behavior: 'smooth' });
+      }
+      function onNavClick(e){
+        const anchor = e.currentTarget;
+        const href = anchor.getAttribute('href') || '';
+        if(!href.startsWith('#')) return;
+        e.preventDefault();
+        const drawer = document.getElementById('site-drawer');
+        const hamburger = document.getElementById('hamburger');
+        if(drawer && drawer.classList.contains('open')){
+          drawer.classList.remove('open');
+          drawer.setAttribute('aria-hidden','true');
+          if(hamburger) hamburger.setAttribute('aria-expanded','false');
+          setTimeout(()=>{ scrollToHash(href); history.pushState && history.pushState(null,'',href); }, DRAWER_CLOSE_DELAY);
+        } else {
+          scrollToHash(href);
+          history.pushState && history.pushState(null,'',href);
+        }
+      }
+      function initSmooth(){ document.querySelectorAll('a[href^="#"], a[data-scroll]').forEach(link=>{
+          link.removeEventListener('click', onNavClick);
+          link.addEventListener('click', onNavClick);
+      }); }
+      window.addEventListener('load', initSmooth);
+      window.addEventListener('resize', ()=>{ clearTimeout(window.__dn_scroll_resize); window.__dn_scroll_resize = setTimeout(initSmooth,120); });
+      window.addEventListener('DOMContentLoaded', ()=>{ if(location.hash) setTimeout(()=>scrollToHash(location.hash),120); });
+    })();
+
+    // Drawer (mobile nav)
+    const drawer = document.getElementById('site-drawer');
+    const hamburger = document.getElementById('hamburger');
+    const closeDrawer = document.getElementById('closeDrawer');
+    function openDrawer(){ drawer.classList.add('open'); drawer.setAttribute('aria-hidden','false'); hamburger.setAttribute('aria-expanded','true'); }
+    function hideDrawer(){ drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true'); hamburger.setAttribute('aria-expanded','false'); }
+    if(hamburger) hamburger.addEventListener('click', openDrawer);
+    if(closeDrawer) closeDrawer.addEventListener('click', hideDrawer);
+
+    // Modal handling
+    const modal = document.getElementById('modal');
+    const openBtns = [document.getElementById('openRegister'), document.getElementById('openRegister2'), document.getElementById('heroRegister')];
+    function openModal(){ modal.classList.add('open'); modal.removeAttribute('aria-hidden'); setTimeout(()=>document.getElementById('firstName').focus(),120); }
+    function closeModal(){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); }
+    openBtns.forEach(b => { if(b) b.addEventListener('click', (e)=>{ e.preventDefault(); openModal(); }); });
+    document.getElementById('closeBtn').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e)=> { if(e.target === modal) closeModal(); });
+    window.addEventListener('keydown', e => { if(e.key==='Escape'){ closeModal(); hideDrawer(); } });
+
+    // Skills max 2 selection
+    const skillCheckboxes = Array.from(document.querySelectorAll('#skillsGrid input[type="checkbox"]'));
+    const skillError = document.getElementById('skillError');
+    skillCheckboxes.forEach(cb=>{
+      cb.addEventListener('change', ()=>{
+        const checked = skillCheckboxes.filter(c=>c.checked);
+        if(checked.length > 2){
+          cb.checked = false;
+          skillError.style.display = 'block';
+          setTimeout(()=> skillError.style.display='none', 2400);
+        }
+      });
+    });
+
+    // Form submit with validation (mock)
+    document.getElementById('submitBtn').addEventListener('click', async ()=>{
+      const first = document.getElementById('firstName').value.trim();
+      const last = document.getElementById('lastName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const state = document.getElementById('state').value;
+      const skills = skillCheckboxes.filter(c=>c.checked).map(c=>c.value);
+      const resp = document.getElementById('formResp');
+      resp.style.display='none';
+      if(!first || !last || !email || !state){
+        resp.style.display='block'; resp.className='small muted error'; resp.textContent='Please fill first name, last name, email, and your state.'; return;
+      }
+      if(skills.length === 0){
+        resp.style.display='block'; resp.className='small muted error'; resp.textContent='Please select at least one skill (max 2).'; return;
+      }
+      document.getElementById('submitBtn').textContent = 'Sending...';
+      await new Promise(r => setTimeout(r, 900));
+      document.getElementById('submitBtn').textContent = 'Submit registration';
+      resp.style.display='block'; resp.className='small muted'; resp.textContent = `Thanks ${first}! A confirmation link has been sent to ${email}.`;
+      setTimeout(()=>{ document.getElementById('firstName').value=''; document.getElementById('lastName').value=''; document.getElementById('email').value=''; document.getElementById('state').value=''; skillCheckboxes.forEach(c=>c.checked=false); closeModal(); resp.style.display='none'; }, 1600);
+    });
+
+    // small UI tweak: adjust hero size for tiny screens
+    function adjustHero(){ const title = document.querySelector('.h-title'); if(title){ if(window.innerWidth < 420) title.style.lineHeight = '1.01'; else title.style.lineHeight = ''; } }
+    window.addEventListener('resize', adjustHero); adjustHero();
+  </script>
+</body>
+</html>

@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Digital North — Empowering Northern Nigeria with Technology</title>
+  <meta name="description" content="Digital North works to accelerate digital skills, infrastructure and innovation across Northern Nigeria through training, partnerships and technology programs." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  
+
+  <style>
+    /* simple smooth scroll for browsers that support it */
+html {
+  scroll-behavior: smooth;
+}
+
+    :root{
+      --bg:#071025;
+      --panel:rgba(255,255,255,0.03);
+      --glass:rgba(255,255,255,0.02);
+      --cyan:#06e7ff;
+      --teal:#26ffd4;
+      --accent:linear-gradient(90deg,var(--cyan),var(--teal));
+      --muted:rgba(255,255,255,0.78);
+      --muted-2:rgba(255,255,255,0.62);
+      --radius:12px;
+      
+        --max-width: 1400px;
+        --page-side-padding: 28px;
+        --accent-grad: linear-gradient(90deg, var(--cyan), var(--teal));
+        /* keep other variables */
+    }
+
+    *{box-sizing:border-box}
+     html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;background:var(--bg);color:#e9f2ff;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+    a{color:inherit;text-decoration:none}
+    .container{
+  width: min(var(--max-width), calc(100% - (var(--page-side-padding) * 2)));
+  margin: 0 auto;
+  padding: 0 var(--page-side-padding);
+}
+
+/* more flexible hero layout */
+
+    /* NAV */
+    header{position:sticky;top:0;z-index:140;background:linear-gradient(180deg, rgba(7,16,37,0.72), rgba(7,16,37,0.10));backdrop-filter: blur(6px);border-bottom:1px solid rgba(255,255,255,0.02)}
+    .nav-wrap{display:flex;align-items:center;justify-content:space-between;padding:10px 0;height:var(--nav-height)}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{width:52px;height:52px;object-fit:contain}
+    .brand .title{font-weight:700;letter-spacing:0.4px}
+    nav ul{display:flex;gap:18px;list-style:none;padding:0;margin:0;align-items:center}
+    nav li a{color:rgba(255,255,255,0.92);font-weight:600;padding:6px 8px;border-radius:8px}
+    .btn-primary{background:var(--accent-grad);padding:9px 14px;border-radius:999px;color:#001018;font-weight:700;box-shadow:0 10px 30px rgba(2,200,255,0.08)}
+    .hamburger{display:none;width:48px;height:48px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.04);display:grid;place-items:center;cursor:pointer}
+    .hamburger span{display:block;width:20px;height:2px;background:rgba(255,255,255,0.9);border-radius:2px;position:relative}
+    .hamburger span::after,.hamburger span::before{content:'';position:absolute;left:0;width:20px;height:2px;background:rgba(255,255,255,0.9);border-radius:2px}
+    .hamburger span::before{top:-6px}
+    .hamburger span::after{top:6px}
+    /* drawer */
+    /* Drawer */
+    .drawer{position:fixed;top:0;right:-360px;width:320px;height:100vh;background:linear-gradient(180deg, rgba(8,18,36,0.98), rgba(6,9,18,0.98));box-shadow:-18px 0 40px rgba(0,0,0,0.6);transition:right .28s cubic-bezier(.2,.9,.24,1);z-index:200;padding:18px}
+    .drawer.open{right:0}
+    .drawer .close{display:flex;justify-content:flex-end}
+    .drawer nav{margin-top:18px}
+    .drawer nav a{display:block;padding:12px 10px;border-radius:8px;color:var(--muted-2);margin-bottom:6px}
+    .drawer .register-d{margin-top:18px}
+    /* Hero */
+    .hero{padding:64px 20px 36px;position:relative;overflow:hidden; }
+    .hero-bg{position:absolute;inset:0;opacity:0.12;background-image: url('bg1.jpg'); background-size: cover; background-position: center; padding-bottom: 3rem;}
+.hero-inner{
+  display:grid;
+  grid-template-columns: 1fr min(420px, 36%);
+  gap:28px;
+  align-items:center;
+
+} 
+
+.about-main{ padding-top: 4rem;
+}
+
+
+/* Blog-style cards */
+.blog-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.post {
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.03);
+  transition: transform .22s cubic-bezier(.2,.9,.24,1), box-shadow .22s;
+  min-height: 100%;
+}
+
+/* Image area */
+.post-media {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+}
+.post-media img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  display:block;
+  transition: transform .45s ease;
+}
+
+/* body content */
+.post-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1 1 auto;
+}
+
+.post-meta {
+  display:flex;
+  gap:10px;
+  align-items:center;
+  font-size:0.86rem;
+  color:var(--muted-2);
+}
+.post-meta .tag {
+  background: rgba(255,255,255,0.03);
+  padding:6px 8px;
+  border-radius:999px;
+  font-weight:600;
+  color:var(--muted);
+  border:1px solid rgba(255,255,255,0.02);
+}
+
+/* titles/excerpt */
+.post-title{margin:0;font-size:1.05rem}
+.post-title a{color:inherit;font-weight:700}
+.post-excerpt{margin:0;color:var(--muted-2);line-height:1.45}
+
+/* read more CTA */
+.read-more{
+  margin-top:auto;
+  display:inline-block;
+  font-weight:700;
+  padding:8px 10px;
+  border-radius:8px;
+  text-decoration:none;
+  color:var(--cyan);
+  font-size:0.95rem;
+}
+
+/* Logo marquee */
+.logo-marquee {
+  overflow: hidden;
+  width: 100%;
+  padding: 12px 0;
+  position: relative;
+}
+
+.logo-track {
+  display: flex;
+  gap: 36px;
+  width: max-content;
+  animation: scroll-marquee 26s linear infinite;
+  align-items: center;
+}
+
+.logo-track img {
+  height: 42px;
+  opacity: 0.9;
+  filter: grayscale(0.1);
+  transition: transform .2s ease, opacity .2s ease;
+}
+
+.logo-track img:hover {
+  transform: scale(1.08);
+  opacity: 1;
+  filter: none;
+}
+
+
+.icon-wrap {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.icon-wrap svg {
+  width: 22px;
+  height: 22px;
+  fill: url(#accent-gradient);
+  opacity: 0.9;
+}
+
+/* Gradient reference for SVG fill */
+svg defs linearGradient {
+  stop-color: var(--cyan);
+}
+
+.social-svg {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.05);
+  transition: .25s ease;
+}
+
+.social-svg svg {
+  width: 18px;
+  height: 18px;
+  fill: url(#accent-gradient);
+  opacity: .9;
+}
+
+.social-svg:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255,255,255,0.12);
+  box-shadow: 0 8px 20px rgba(2,200,255,0.08);
+}
+
+
+
+
+@keyframes scroll-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* hover effect */
+.post:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(2,200,255,0.06);
+}
+.post:hover .post-media img{
+  transform: scale(1.04);
+}
+
+/* responsive */
+@media(max-width:1000px){
+  .blog-cards{grid-template-columns: repeat(2, 1fr)}
+  .post-media img{height:160px}
+}
+@media(max-width:560px){
+  .blog-cards{grid-template-columns: 1fr}
+  .post-media img{height:200px}
+}
+
+
+.contact-inner-Newsletter{
+    display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start
+}
+
+
+.hamburger{display:none}
+.hero-title{font-size:2.4rem;font-weight:800;margin:0;line-height:1.02}
+    @media(min-width:900px){.hero-title{font-size:3.2rem}}
+    .hero-sub{color:var(--muted-2);margin-top:10px;font-size:1.05rem}
+    .hero-ctas{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+    .hero-card{background:var(--panel);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    /* Mission/vision */
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+    .panel{background:var(--glass);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    /* Services/Programs grid */
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .service{padding:16px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.02)}
+    .service h4{margin:0 0 6px}
+    .service p{margin:0;color:var(--muted-2)}
+    /* impact band */
+    .impact{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+    .impact .stat{background:var(--panel);padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,0.02);text-align:center;min-width:140px}
+    /* showcase cards */
+    .cards{display:flex;gap:12px;flex-wrap:wrap}
+    .card{background:var(--panel);padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);flex:1 1 30%}
+    /* team grid */
+    .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .member{background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.02);display:flex;gap:12px;align-items:center}
+    .avatar{width:64px;height:64px;border-radius:999px;overflow:hidden;border:2px solid rgba(255,255,255,0.03)}
+    /* partners */
+    .partners{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;align-items:center}
+    .partners img{height:36px;opacity:.95;filter:grayscale(.05)}
+    /* newsletter / contact */
+    .newsletter{display:flex;gap:12px;align-items:center}
+    .input{padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#eaf7ff;min-width:0}
+    /* footer */
+    footer{padding:28px 0;border-top:1px solid rgba(255,255,255,0.02)}
+    footer .small{color:var(--muted-2)}
+    /* responsive */
+    @media(max-width:1000px){
+      .hero-inner{grid-template-columns:1fr}
+      .two-col{grid-template-columns:1fr}
+      .services{grid-template-columns:1fr 1fr}
+      .team-grid{grid-template-columns:1fr 1fr}
+      .hamburger{display:grid}
+      nav ul{display:none}
+    }
+    @media(max-width:560px){
+      .services{grid-template-columns:1fr}
+      .team-grid{grid-template-columns:1fr}
+      .contact-inner-Newsletter{ display: block !important;}
+      .hero{padding:36px 0}
+      .hero-title{font-size:1.6rem}
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap" role="banner">
+      <div class="brand" aria-label="Digital North">
+        <img src="logo2.png" alt="Digital North logo" />
+        <div>
+          <div class="title">Digital North</div>
+          <div class="small" style="color:var(--muted-2);font-size:.85rem">Empowering Northern Nigeria</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#home" data-scroll>Home</a></li>
+          <li><a href="#mission" data-scroll>About</a></li>
+          <li><a href="#programs" data-scroll>Programs</a></li>
+          <li><a href="#projects" data-scroll>Showcase</a></li>
+          <li><a href="#impact" data-scroll>Impact</a></li>
+          <li><a href="#register" class="btn-primary" id="openRegister">Register</a></li>
+        </ul>
+      </nav>
+
+      <!-- hamburger -->
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-controls="site-drawer" aria-expanded="false">
+        <span></span>
+      </button>
+    </div>
+  </header>
+<!-- Side drawer -->
+  <aside id="site-drawer" class="drawer" aria-hidden="true">
+    <div class="close"><button id="closeDrawer" style="background:transparent;border:0;color:var(--muted-2);font-weight:700">Close ✕</button></div>
+    <nav>
+      <a href="#home" data-scroll>Home</a>
+      <a href="#mission" data-scroll>About</a>
+      <a href="#programs" data-scroll>Programs</a>
+      <a href="#projects" data-scroll>Showcase</a>
+      <a href="#impact" data-scroll>Impact</a>
+      <div class="register-d"><a href="#register" class="btn-primary" style="display:inline-block;padding:10px 12px;border-radius:9px;margin-top:14px">Register</a></div>
+    </nav>
+  </aside>
+
+  <main>
+    <!-- HERO -->
+    <section id="home" class="hero " aria-label="Hero">
+      <div class="hero-bg " aria-hidden="true"></div>
+
+      <div class="hero-inner container">
+        <div>
+          <h1 class="hero-title">Digital North — building a digital future for Northern Nigeria</h1>
+          <p class="hero-sub">We deliver skills, infrastructure and partnerships that open new economic pathways across Northern Nigeria — from agritech pilots to digital classrooms and startup support.</p>
+
+          <div class="hero-ctas">
+            <a href="#programs" class="btn-primary" style="padding: 20px;">Our Programs</a>
+            <a href="#projects" class="hero-card">View Projects</a>
+          </div>
+
+          <div class="impact" style="margin-top:20px">
+            <div class="stat"><strong>1,200+</strong><div class="small" style="color:var(--muted-2)">Learners trained</div></div>
+            <div class="stat"><strong>25</strong><div class="small" style="color:var(--muted-2)">Community partners</div></div>
+            <div class="stat"><strong>40</strong><div class="small" style="color:var(--muted-2)">Pilot projects</div></div>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h4 style="margin-top:0">Get involved</h4>
+          <p class="small" style="color:var(--muted-2)">Partner with us on training, pilots, or local infrastructure. We tailor programs for schools, hubs and government partners.</p>
+          <div style="margin-top:12px">
+            <a href="#contact" class="btn-primary">Contact our team</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section id="mission" class="container about-main">
+      <div class="two-col">
+        <div class="panel">
+          <h3 style="margin-top:0">Our Mission</h3>
+          <p class="small" style="color:var(--muted-2)">To accelerate inclusive digital transformation across Northern Nigeria through training, infrastructure, and community-driven innovation.</p>
+          <ul class="small" style="color:var(--muted-2)">
+            <li>Deliver practical skills and mentorship</li>
+            <li>Support local startups and job placements</li>
+            <li>Build partnerships for sustainable infrastructure</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3>Our Vision</h3>
+          <p class="small" style="color:var(--muted-2)">A future where northern communities lead and benefit from technology — with local talent building locally-relevant solutions.</p>
+        </div>
+      </div>
+    </section>
+    
+
+    
+    <!-- Programs / Services -->
+   <!-- Programs / Services -->
+<section id="programs" class="container about-main">
+  <h2 style="margin-bottom:8px">What we do</h2>
+  <p class="small" style="color:var(--muted-2);margin-top:0">
+    Programs designed to match local needs and global standards.
+  </p>
+
+  <div class="services" style="margin-top:16px">
+
+    <div class="service">
+      <div class="icon-wrap">
+        <!-- Skills & Training -->
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2L1 7l11 5 9-4.09V17h2V7L12 2zm-1 14H5v2h6v5l7-7-7-7v5z"/>
+        </svg>
+      </div>
+      <h4>Skills & Training</h4>
+      <p>Bootcamps, blended learning and teacher upskilling in digital skills, content, data, AI and security.</p>
+    </div>
+
+    <div class="service">
+      <div class="icon-wrap">
+        <!-- Community Hubs -->
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2l9 4v6c0 5-3.8 9.4-9 10-5.2-.6-9-5-9-10V6l9-4zm-4 9h8v2H8v-2z"/>
+        </svg>
+      </div>
+      <h4>Community Hubs</h4>
+      <p>Support and equip local hubs for learning and entrepreneurship, including connectivity pilots.</p>
+    </div>
+
+    <div class="service">
+      <div class="icon-wrap">
+        <!-- Agritech -->
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2C7 2 2 7 2 12s5 10 10 10 10-5 10-10S17 2 12 2zm-1 17H9v-2h2v2zm0-4H9V7h2v8z"/>
+        </svg>
+      </div>
+      <h4>Agritech & Sustainability</h4>
+      <p>Drone monitoring, precision tools and data solutions for smallholder productivity.</p>
+    </div>
+
+    <div class="service">
+      <div class="icon-wrap">
+        <!-- EdTech -->
+        <svg viewBox="0 0 24 24">
+          <path d="M4 4h16v2H4V4zm0 4h10v2H4V8zm0 4h16v2H4v-2zm0 4h10v2H4v-2z"/>
+        </svg>
+      </div>
+      <h4>EdTech</h4>
+      <p>Digital classroom tools, low-cost devices and teacher training to scale learning outcomes.</p>
+    </div>
+
+    <div class="service">
+      <div class="icon-wrap">
+        <!-- Applied AI -->
+        <svg viewBox="0 0 24 24">
+        <path d="M13 2v2h-2V2h-2v2H7a2 2 0 00-2 2v2H3v6h2v2a2 2 0 002 2h2v2h2v-2h2a2 2 0 002-2v-2h2V8h-2V6a2 2 0 00-2-2h-2V2h-2zM12 8a4 4 0 110 8 4 4 0 010-8z"/>
+        </svg>
+      </div>
+      <h4>Applied AI Labs</h4>
+      <p>Local dataset projects and practical model building for regional problems (health, agriculture, logistics).</p>
+    </div>
+
+    <div class="service">
+      <div class="icon-wrap">
+        <!-- Startup Support -->
+        <svg viewBox="0 0 24 24">
+          <path d="M5 22v-8H2l10-12 10 12h-3v8h-6v-6h-2v6H5z"/>
+        </svg>
+      </div>
+      <h4>Startup Support</h4>
+      <p>Mentorship, market access and seed pilots to help founders grow sustainable ventures.</p>
+    </div>
+
+  </div>
+</section>
+
+
+    <section id="projects" class="container about-main">
+        <h2 style="margin-bottom:8px">Ongoing Projects</h2>
+    <!-- Projects / Showcase -->
+  <div class="cards blog-cards" style="margin-top:14px">
+    
+  <article class="card post">
+    <a class="post-media" href="#">
+      <img src="bootcamp.jpg" alt="Drone over crops" loading="lazy">
+    </a>
+    <div class="post-body">
+      <div class="post-meta">
+        <time datetime="2025-07-01">November 20-22, 2025</time>
+        <span class="tag">Education</span>
+      </div>
+      <h3 class="post-title"><a href="Bootcamp.html">Digital North Tech Bootcamp</a></h3>
+      <p class="post-excerpt small">An intensive, hands-on training program designed to equip young people across Northern Nigeria with practical digital skills. Participants learn software development, product design, data analytics, and cybersecurity through real projects, mentorship, and community-driven learning.</p>
+      <a class="read-more" href="Bootcamp.html" aria-label="Read more about Drone Crop Monitoring">Read more →</a>
+    </div>
+  </article>
+
+ <article class="card post">
+  <a class="post-media" href="#">
+    <img src="meta.png" alt="Team collaboration session" loading="lazy">
+  </a>
+  <div class="post-body">
+    <div class="post-meta">
+      <time datetime="2025-11-01">Nov  - 09 Dec  2025</time>
+      <span class="tag">Innovation</span>
+    </div>
+    <h3 class="post-title"><a href="#">Digital North Horizon Teams</a></h3>
+    <p class="post-excerpt small">
+      A creative initiative where Digital North brings together young innovators to form teams, develop ideas, and build projects for Horizon-based tech challenges. Participants collaborate, prototype, and submit impactful digital solutions.
+    </p>
+    <a class="read-more" href="#" aria-label="Read more about Digital North Horizon Teams">Read more →</a>
+  </div>
+</article>
+
+<article class="card post">
+  <a class="post-media" href="#">
+    <img src="dev.png" alt="Developers collaborating on laptops" loading="lazy">
+  </a>
+  <div class="post-body">
+    <div class="post-meta">
+      <time datetime="2025-12-01">Dec 2025</time>
+      <span class="tag">Community</span>
+    </div>
+    <h3 class="post-title"><a href="#">Developers Call — Challenge Month</a></h3>
+    <p class="post-excerpt small">
+      A recurring program where Digital North runs a dedicated week of coding challenges each month to find, mentor, and reward talented developers. Teams and individuals build real projects, compete for prizes, and receive feedback from industry mentors.
+    </p>
+    <a class="read-more" href="#" aria-label="Read more about Developers Call">Read more →</a>
+  </div>
+</article>
+
+</div>
+
+</section>
+
+
+    <!-- Team -->
+<section class="container about-main">
+  <h2 style="margin-bottom:8px">Sponsored courses from</h2>
+  
+  <div class="logo-marquee">
+    <div class="logo-track">
+      <img src="meta2.png" alt="Partner 1">
+      <img src="its.png" alt="Partner 2">
+      <img src="cipher.png" alt="Partner 3">
+      <img src="udemy2.png" alt="Partner 4">
+      <img src="google2.png" alt="Partner 5">
+      <img src="w3.png" alt="Partner 6">
+      <img src="microsoft.png" alt="Partner 7">
+      <img src="mit.png" alt="Partner 8">
+      <img src="youtube.png" alt="Partner 9">
+
+      <!-- duplicate the same images for smooth infinite scroll -->
+      <img src="meta2.png" alt="Partner 1">
+      <img src="its.png" alt="Partner 2">
+      <img src="cipher.png" alt="Partner 3">
+      <img src="udemy2.png" alt="Partner 4">
+      <img src="google2.png" alt="Partner 5">
+      <img src="w3.png" alt="Partner 6">
+      <img src="microsoft.png" alt="Partner 7">
+      <img src="mit.png" alt="Partner 8">
+      <img src="youtube.png" alt="Partner 9">
+    </div>
+  </div>
+</section>
+
+
+    <!-- Newsletter & Contact -->
+    <section id="contact" class="container  about-main" style="margin-top:22px">
+      <div class="contact-inner-Newsletter" style="display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start">
+        <div>
+          <h3 style="margin-top:0">Stay updated</h3>
+          <p class="small" style="color:var(--muted-2)">Join our newsletter for program updates, partnership opportunities and pilot reports.</p>
+
+          <form id="newsletterForm" style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+            <input class="input" id="newsEmail" type="email" placeholder="Your email" required>
+            <button class="btn-primary" type="submit">Subscribe</button>
+          </form>
+
+          <div id="newsResp" class="small" style="color:var(--muted-2);margin-top:10px;display:none"></div>
+        </div>
+
+        <aside class="panel">
+          <h4 style="margin-top:0">Contact</h4>
+          <p class="small" style="color:var(--muted-2)">For partnerships, media or program inquiries:</p>
+          <p class="small" style="color:var(--muted-2);margin-top:6px"><strong>Email:</strong> <a href="mailto:info@digitalnorth.ng" style="color:var(--cyan)">info@digitalnorth.ng</a></p>
+          <div style="margin-top:12px">
+            <button id="openContact" class="btn-primary">Send a message</button>
+          </div>
+          <div class="social-links" style="margin-top:18px; display:flex; gap:14px; align-items:center;">
+
+  <!-- Instagram -->
+  <a href="https://instagram.com/digitalnorth" target="_blank" class="social-svg">
+    <svg viewBox="0 0 24 24">
+      <path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm10 2c1.7 0 3 1.3 3 3v10c0 1.7-1.3 3-3 3H7c-1.7 0-3-1.3-3-3V7c0-1.7 1.3-3 3-3h10zm-5 3a5 5 0 100 10 5 5 0 000-10zm0 2c1.7 0 3 1.3 3 3s-1.3 3-3 3a3 3 0 110-6zm4.8-3.6a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/>
+    </svg>
+  </a>
+
+  <!-- Twitter/X -->
+  <a href="https://twitter.com/digitalnorth" target="_blank" class="social-svg">
+    <svg viewBox="0 0 24 24">
+      <path d="M3 3l7.6 9.5L3.2 21h3.2l5.7-6.8 5.5 6.8h4.4l-8-9.8L21 3h-3.1l-5 5.9L8.5 3H3z"/>
+    </svg>
+  </a>
+
+  <!-- LinkedIn -->
+  <a href="https://linkedin.com/company/digitalnorth" target="_blank" class="social-svg">
+    <svg viewBox="0 0 24 24">
+      <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM0 8h5v15H0V8zm7.5 0h4.7v2.1h.1c.7-1.3 2.5-2.7 5.2-2.7 5.5 0 6.5 3.6 6.5 8.2V23H18v-6.6c0-1.6-.03-3.7-2.3-3.7-2.3 0-2.7 1.7-2.7 3.6V23H7.5V8z"/>
+    </svg>
+  </a>
+
+</div>
+
+        </aside>
+      </div>
+    </section>
+
+  </main>
+<footer>
+  <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+
+    <div>
+      <strong>Digital North</strong>
+      <div class="small" style="color:var(--muted-2)">
+        Digitizing Northern Nigeria — training, pilots, partnerships
+      </div>
+    </div>
+
+    <div style="display:flex; gap:18px; align-items:center;">
+      <a href="#" class="small" style="color:var(--muted-2)">Privacy</a>
+      <a href="#" class="small" style="color:var(--muted-2)">Terms</a>
+
+      <!-- Social Icons -->
+        <a href="https://instagram.com/digitalnorth" target="_blank" class="social-svg">
+            <svg viewBox="0 0 24 24">
+            <path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm10 2c1.7 0 3 1.3 3 3v10c0 1.7-1.3 3-3 3H7c-1.7 0-3-1.3-3-3V7c0-1.7 1.3-3 3-3h10zm-5 3a5 5 0 100 10 5 5 0 000-10zm0 2c1.7 0 3 1.3 3 3s-1.3 3-3 3a3 3 0 110-6zm4.8-3.6a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/>
+            </svg>
+        </a>
+
+        <!-- Twitter/X -->
+        <a href="https://twitter.com/digitalnorth" target="_blank" class="social-svg">
+            <svg viewBox="0 0 24 24">
+            <path d="M3 3l7.6 9.5L3.2 21h3.2l5.7-6.8 5.5 6.8h4.4l-8-9.8L21 3h-3.1l-5 5.9L8.5 3H3z"/>
+            </svg>
+        </a>
+
+        <!-- LinkedIn -->
+        <a href="https://linkedin.com/company/digitalnorth" target="_blank" class="social-svg">
+            <svg viewBox="0 0 24 24">
+            <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM0 8h5v15H0V8zm7.5 0h4.7v2.1h.1c.7-1.3 2.5-2.7 5.2-2.7 5.5 0 6.5 3.6 6.5 8.2V23H18v-6.6c0-1.6-.03-3.7-2.3-3.7-2.3 0-2.7 1.7-2.7 3.6V23H7.5V8z"/>
+            </svg>
+        </a>
+
+
+    </div>
+
+  </div>
+</footer>
+
+  <!-- Contact modal -->
+  <div id="contactModal" class="form-modal" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,14,0.6);z-index:300;padding:18px">
+    <div style="width:100%;max-width:640px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);box-shadow:0 30px 80px rgba(2,20,40,0.6)">
+      <h3 style="margin:0 0 8px">Send us a message</h3>
+      <p class="small" style="color:var(--muted-2);margin:0 0 12px">We usually reply within 48 hours.</p>
+      <div style="display:grid;gap:8px">
+        <input id="cName" class="input" placeholder="Your name">
+        <input id="cEmail" class="input" placeholder="Email address" type="email">
+        <textarea id="cMessage" class="input" placeholder="Message" rows="4" style="resize:vertical"></textarea>
+        <div style="display:flex;gap:8px">
+          <button id="sendMsg" class="btn-primary">Send</button>
+          <button id="closeContact" style="background:transparent;border:1px solid rgba(255,255,255,0.04);padding:10px 12px;border-radius:8px;color:var(--muted-2)">Close</button>
+        </div>
+        <div id="contactResp" class="small" style="color:var(--muted-2);display:none"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Drawer (mobile nav)
+    const drawer = document.getElementById('site-drawer');
+    const hamburger = document.getElementById('hamburger');
+    const closeDrawer = document.getElementById('closeDrawer');
+    function openDrawer(){ drawer.classList.add('open'); drawer.setAttribute('aria-hidden','false'); hamburger.setAttribute('aria-expanded','true'); }
+    function hideDrawer(){ drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true'); hamburger.setAttribute('aria-expanded','false'); }
+    hamburger.addEventListener('click', openDrawer);
+    closeDrawer.addEventListener('click', hideDrawer);
+    drawer.querySelectorAll('a[data-scroll], a[href^="#"]').forEach(a=> a.addEventListener('click', ()=> hideDrawer()) );
+
+    // newsletter mock
+    document.getElementById('newsletterForm').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const email = document.getElementById('newsEmail').value.trim();
+      const resp = document.getElementById('newsResp');
+      if(!email){ resp.style.display='block'; resp.textContent='Enter a valid email.'; return; }
+      resp.style.display='block'; resp.textContent='Subscribed — check your inbox.';
+      setTimeout(()=>{ resp.style.display='none'; document.getElementById('newsEmail').value=''; },1500);
+    });
+
+    // contact modal
+    const contactModal = document.getElementById('contactModal'), openContact = document.getElementById('openContact'), closeContact = document.getElementById('closeContact');
+    openContact.addEventListener('click', ()=>{ contactModal.style.display='flex'; setTimeout(()=>document.getElementById('cName').focus(),120); });
+    closeContact.addEventListener('click', ()=>{ contactModal.style.display='none'; });
+    document.getElementById('sendMsg').addEventListener('click', async ()=>{
+      const name = document.getElementById('cName').value.trim(), email = document.getElementById('cEmail').value.trim(), msg = document.getElementById('cMessage').value.trim();
+      const resp = document.getElementById('contactResp');
+      if(!name||!email||!msg){ resp.style.display='block'; resp.textContent='Please fill all fields.'; return; }
+      resp.style.display='block'; resp.textContent='Sending...';
+      await new Promise(r=>setTimeout(r,900));
+      resp.textContent='Message sent — we will reply soon.';
+      setTimeout(()=>{ contactModal.style.display='none'; resp.style.display='none'; document.getElementById('cName').value=''; document.getElementById('cEmail').value=''; document.getElementById('cMessage').value=''; },1200);
+    });
+
+    // close modals with Esc
+    window.addEventListener('keydown', (e)=>{ if(e.key==='Escape'){ drawer.classList.remove('open'); contactModal.style.display='none'; } });
+
+
+
+
+</script>
+
+
+
+<script>
+/* Smooth scroll that accounts for sticky header & drawer animation */
+(function () {
+  // How long to wait after closing drawer before scrolling (ms)
+  const DRAWER_CLOSE_DELAY = 320;
+
+  // Get header height (recomputed on resize)
+  function headerHeight() {
+    const hdr = document.querySelector('header');
+    return hdr ? hdr.offsetHeight : 0;
+  }
+
+  // Scroll to an element (or top) with offset for header
+  function scrollToHash(hash) {
+    if (!hash || hash === '#' || hash === '#top') {
+      // scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    const target = document.getElementById(hash.replace('#','')) || document.querySelector(hash);
+    if (!target) return;
+    // element top relative to document
+    const rect = target.getBoundingClientRect();
+    const offset = window.pageYOffset + rect.top - headerHeight() - 12; // extra 12px breathing room
+    window.scrollTo({ top: Math.max(0, Math.floor(offset)), behavior: 'smooth' });
+  }
+
+  // Main click handler for in-page links
+  function onNavClick(e) {
+    // only handle same-page anchors
+    const anchor = e.currentTarget;
+    const href = anchor.getAttribute('href') || '';
+    if (!href.startsWith('#')) return;
+    e.preventDefault();
+
+    // close drawer if open
+    const drawer = document.getElementById('site-drawer');
+    const hamburger = document.getElementById('hamburger');
+    if (drawer && drawer.classList.contains('open')) {
+      // hide drawer and then scroll after a short delay to let CSS transition finish
+      drawer.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+      if (hamburger) hamburger.setAttribute('aria-expanded', 'false');
+      setTimeout(() => {
+        scrollToHash(href);
+        // update URL without jumping
+        history.pushState && history.pushState(null, '', href);
+      }, DRAWER_CLOSE_DELAY);
+    } else {
+      scrollToHash(href);
+      history.pushState && history.pushState(null, '', href);
+    }
+  }
+
+  // attach to all anchor elements that link to hashes or have data-scroll
+  function initSmoothScroll() {
+    const links = document.querySelectorAll('a[href^="#"], a[data-scroll]');
+    links.forEach(link => {
+      // remove any previously bound handler to avoid duplicates if script re-runs
+      link.removeEventListener('click', onNavClick);
+      link.addEventListener('click', onNavClick);
+    });
+  }
+
+  // re-init on load and resize (header size may change)
+  window.addEventListener('load', initSmoothScroll);
+  window.addEventListener('resize', () => {
+    // small debounce
+    clearTimeout(window.__dn_scroll_resize);
+    window.__dn_scroll_resize = setTimeout(initSmoothScroll, 120);
+  });
+
+  // Optional: handle direct loads with hash in URL (page opened with #programs)
+  window.addEventListener('DOMContentLoaded', () => {
+    if (location.hash) {
+      // wait a tiny bit for layout to stabilise then scroll
+      setTimeout(() => scrollToHash(location.hash), 120);
+    }
+  });
+})();
+</script>
+
+
+
+  <svg width="0" height="0">
+  <defs>
+    <linearGradient id="accent-gradient" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#06e7ff"/>
+      <stop offset="100%" stop-color="#26ffd4"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+</body>
+</html>
+
+
+
+
+
+
